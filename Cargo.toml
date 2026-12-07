@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = ["crates/aec", "crates/audio-chunking", "crates/audio-interface", "crates/onnx", "crates/vad", "crates/whisper", "crates/whisper-local"]
+
+[workspace.dependencies]
+anlg-audio-interface = { path = "crates/audio-interface", package = "audio-interface" }
+anlg-onnx = { path = "crates/onnx", package = "onnx" }
+anlg-vad = { path = "crates/vad", package = "vad" }
+anlg-whisper = { path = "crates/whisper", package = "whisper" }
+dasp = { version = "0.11.0", features = ["interpolate", "interpolate-linear"] }
+earshot = "0.1.0"
+futures-util = "0.3.31"
+hound = "3.5.1"
+lazy_static = "1.5.0"
+pin-project = "1"
+realfft = "3.5.0"
+regex = "1.12"
+rodio = { version = "0.22", features = ["tracing"] }
+serde = "1"
+serde_json = "1"
+specta = "2.0.0-rc.22"
+strum = "0.28"
+thiserror = "2"
+tracing = "0.1"
+uuid = "1"

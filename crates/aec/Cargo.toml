@@ -1,0 +1,19 @@
+[package]
+name = "aec"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = ["onnx", "128"]
+onnx = ["dep:anlg-onnx"]
+128 = []
+256 = []
+512 = []
+
+[dependencies]
+anlg-onnx = { workspace = true, optional = true }
+
+realfft = { workspace = true }
+
+serde = { workspace = true }
+thiserror = { workspace = true }
