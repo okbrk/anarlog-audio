@@ -1,12 +1,23 @@
 [workspace]
 resolver = "3"
-members = ["crates/aec", "crates/audio-chunking", "crates/audio-interface", "crates/onnx", "crates/vad", "crates/whisper", "crates/whisper-local"]
+members = ["crates/aec", "crates/audio", "crates/audio-actual", "crates/audio-chunking", "crates/audio-device", "crates/audio-interface", "crates/audio-mime", "crates/audio-sync", "crates/audio-utils", "crates/onnx", "crates/resampler", "crates/vad", "crates/whisper", "crates/whisper-local"]
 
 [workspace.dependencies]
+anlg-aec = { path = "crates/aec", package = "aec" }
+anlg-audio = { path = "crates/audio", package = "audio" }
+anlg-audio-device = { path = "crates/audio-device", package = "audio-device" }
 anlg-audio-interface = { path = "crates/audio-interface", package = "audio-interface" }
+anlg-audio-mime = { path = "crates/audio-mime", package = "audio-mime" }
+anlg-audio-sync = { path = "crates/audio-sync", package = "audio-sync" }
+anlg-audio-utils = { path = "crates/audio-utils", package = "audio-utils" }
 anlg-onnx = { path = "crates/onnx", package = "onnx" }
+anlg-resampler = { path = "crates/resampler", package = "resampler" }
 anlg-vad = { path = "crates/vad", package = "vad" }
 anlg-whisper = { path = "crates/whisper", package = "whisper" }
+anyhow = "1"
+bytes = "1.11"
+cidre = { version = "0.15", default-features = false, features = ["app", "async", "av", "ax", "blocks", "cm", "core_audio", "dispatch", "io_kit", "io_pm", "macos_15_0"] }
+cpal = "0.17"
 dasp = { version = "0.11.0", features = ["interpolate", "interpolate-linear"] }
 earshot = "0.1.0"
 futures-util = "0.3.31"
@@ -15,11 +26,19 @@ lazy_static = "1.5.0"
 pin-project = "1"
 realfft = "3.5.0"
 regex = "1.12"
+ringbuf = "0.4.8"
 rodio = { version = "0.22", features = ["tracing"] }
 serde = "1"
 serde_json = "1"
 specta = "2.0.0-rc.22"
 strum = "0.28"
 thiserror = "2"
+tokio = "1"
+tokio-stream = "0.1.17"
+tokio-util = "0.7.15"
 tracing = "0.1"
 uuid = "1"
+vorbis_rs = "0.5.5"
+wasapi = "0.23.0"
+windows = "0.62.2"
+windows-core = "0.62.2"
